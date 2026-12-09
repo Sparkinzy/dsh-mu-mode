@@ -1,4 +1,4 @@
-﻿# dsh-mu-mode（mu 模式）
+# dsh-mu-mode（mu 模式）
 
 把 `change` 仓库那套干活流程（9 个入口）做成常驻插件。装上以后每个会话自动带，不用喊技能、不靠模型自觉。
 
@@ -89,16 +89,44 @@ mu_restate({
     extra: ''             # 追加到提示段末尾
 ```
 
+这些键同时声明在 `lib/index.js` 的 `export const Config` 里（schemastery 模式）：加载器按它校验 `config`，设置页按它出表单。schema 包解析不到时该导出为空，功能不受影响。
+
 救急：宿主会话里 `mu_restate` 没进工具清单时（老会话中途装插件），复述门会把写入卡死——把 `restateGate` 设 `false` 重启，或者开新会话。
 
-## 装法 / 重载
+## 装法
 
-源码在 `C:\Users\spark\dsh-plugins\mu-mode`，以 `link:` 方式挂在 `desktop` profile。改完源码重载：
+要求 DSH `^0.2.3-alpha.2`（写在 `package.json` 的 `engines.dsh` 里，版本不对会被拒装）。
+
+**一、从 GitHub 装**（别人装这个）
+
+插件页 →「添加插件」，填：
+
+```
+git+https://github.com/Sparkinzy/dsh-mu-mode.git
+```
+
+或走工具：`plugin_manager` 的 `install_bundle(target="git+https://github.com/Sparkinzy/dsh-mu-mode.git")`。
+
+**二、从本地目录装**（自己改代码时用）
+
+```
+plugin_manager install_bundle(target="C:\Users\spark\dsh-plugins\mu-mode")
+```
+
+以 `link:` 方式挂进 `desktop` profile，改完源码重载：
 
 ```
 plugin_manager set_plugin(target="include:mu-mode", enabled=false)
 plugin_manager set_plugin(target="include:mu-mode", enabled=true)
 ```
+
+**三、clone 下来再按二装**
+
+```
+git clone https://github.com/Sparkinzy/dsh-mu-mode.git
+```
+
+装完要**重启 DSH 桌面**：`preset-mu` 是启动时枚举的预设声明，只重载插件不够。
 
 卸载：`dsh plugin remove dsh-mu-mode`。
 
@@ -116,7 +144,7 @@ cd C:\Users\spark\dsh-plugins\mu-mode
 node --test
 ```
 
-22 例全绿：提示段注册、复述门 16 种场景（未声明 / 等点头 / 点头 / 拒绝 / 越界 / 目录子树 / 相对路径 / 豁免 / 新指令 / 继续 / 子代理四种）、危险门（强删拦、干跑放行、读和跑测试放行、`git clean -fdx` 拦）。
+27 例全绿：提示段注册、复述门 16 种场景（未声明 / 等点头 / 点头 / 拒绝 / 越界 / 目录子树 / 相对路径 / 豁免 / 新指令 / 继续 / 子代理四种）、危险门（强删拦、干跑放行、读和跑测试放行、`git clean -fdx` 拦）。
 
 ## 真机记录
 

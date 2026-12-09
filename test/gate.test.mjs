@@ -1,6 +1,6 @@
 import test from 'node:test'
 import assert from 'node:assert/strict'
-import { apply } from '../lib/index.js'
+import { apply, Config } from '../lib/index.js'
 
 let seq = 0
 
@@ -226,4 +226,14 @@ test('中活：「删还是留？」不算点头，是问句', () => {
   env.restate(scope(['C:\\w\\a.ts'], '中'), env.root)
   env.say(env.root, '删还是留？')
   assert.ok(env.check('write', { file_path: 'C:\\w\\a.ts' }, env.root), '问句应继续拦')
+})
+
+test('Config：schema 在就出默认值，不在就 undefined，两种情况都不抛', () => {
+  if (Config === undefined) return
+  const v = Config({})
+  assert.equal(v.enabled, true)
+  assert.equal(v.restateGate, true)
+  assert.equal(v.denyDanger, true)
+  assert.equal(v.prompt, '')
+  assert.equal(v.extra, '')
 })
