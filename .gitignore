@@ -1,3 +1,6 @@
 node_modules/
 dbg.json
 *.log
+
+# mu 模式留痕目录
+.mu/
